@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>هايبر ابن الوليد — نظام إدارة المتجر</title>
+<meta name="theme-color" content="#0d3b2e">
+<link rel="canonical" href="https://hyper.aipudio.online/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="هايبر ابن الوليد">
+<meta property="og:title" content="هايبر ابن الوليد — نظام إدارة المتجر">
+<meta property="og:description" content="نظام مبيعات ومخزون للهايبر: كاشير، أصناف ومخزون، فواتير ومرتجعات وتقارير.">
+<meta property="og:url" content="https://hyper.aipudio.online/">
+<meta property="og:image" content="https://hyper.aipudio.online/assets/og-hyper.png">
+<meta property="og:image:secure_url" content="https://hyper.aipudio.online/assets/og-hyper.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="هايبر ابن الوليد — نظام إدارة المتجر">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="هايبر ابن الوليد — نظام إدارة المتجر">
+<meta name="twitter:description" content="نظام مبيعات ومخزون للهايبر: كاشير، أصناف ومخزون، فواتير ومرتجعات وتقارير.">
+<meta name="twitter:image" content="https://hyper.aipudio.online/assets/og-hyper.png">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=3.4.0">
+<link rel="stylesheet" href="app.css?v=3.7.1">
+</head>
+<body>
+
+<div class="app" id="app" hidden>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="mk" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9.5 4.6 4.8A2 2 0 0 1 6.5 3.5h11a2 2 0 0 1 1.9 1.3L21 9.5"/>
+          <path d="M3 9.5h18"/><path d="M5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9.5"/>
+          <path d="M9.5 20.5v-5.2h5v5.2"/>
+        </svg>
+      </span>
+      <span class="btext">
+        <b id="store-name">هايبر ابن الوليد</b>
+        <em id="store-branch">الفرع الرئيسي</em>
+      </span>
+    </div>
+
+    <div class="top-mid">
+      <span class="chip" id="chip-device" title="اسم الجهاز">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg>
+        <span id="device-name">كاشير</span>
+      </span>
+      <button class="chip" id="chip-shift" hidden type="button" style="cursor:pointer"></button>
+      <span class="chip chip-live" id="chip-net">
+        <i class="dot"></i><span id="net-text">متصل</span>
+      </span>
+      <button class="chip" id="chip-sync" type="button" title="حالة المزامنة" style="cursor:pointer">
+        <i class="dot"></i><span id="sync-text">مزامنة</span>
+      </button>
+    </div>
+
+    <div class="top-end">
+      <button class="tbtn bell" id="btn-dues" type="button" title="مستحقات الموردين" style="margin-inline-end:6px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18"/><path d="M17 7.5H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg>
+        <span class="bell-count" id="dues-count" hidden>0</span>
+      </button>
+      <button class="tbtn bell" id="btn-bell" type="button" title="طلبات أونلاين جديدة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>
+        <span class="bell-count" id="bell-count" hidden>0</span>
+      </button>
+      <button class="inst-btn" id="btn-install" type="button" title="تثبيت البرنامج على الجهاز">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+        <span>تثبيت</span>
+      </button>
+      <button class="tbtn" id="btn-theme" type="button" title="الوضع الداكن / الفاتح"></button>
+      <span class="clock" id="clock">—</span>
+      <button class="userchip" id="btn-user" type="button">
+        <span class="av" id="user-av">م</span>
+        <span class="uname"><b id="user-name">—</b><em id="user-role">—</em></span>
+        <svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="menu" id="user-menu" hidden>
+        <button type="button" data-act="shift">تقفيل الوردية</button>
+        <button type="button" data-act="settings">الإعدادات</button>
+        <button type="button" data-act="logout" class="danger">تسجيل الخروج</button>
+      </div>
+      <button class="tbtn only-m" id="btn-more" type="button" title="القائمة" aria-label="القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="rail" id="rail"></aside>
+    <main class="main" id="view"></main>
+  </div>
+
+  <nav class="botnav" id="botnav" aria-label="التنقل"></nav>
+  <div class="msheet" id="msheet">
+    <div class="ms-mask" data-close="1"></div>
+    <div class="ms-card" id="ms-card"></div>
+  </div>
+</div>
+
+<div class="login" id="login" hidden>
+  <div class="login-card">
+    <div class="login-brand">
+      <span class="mk lg" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9.5 4.6 4.8A2 2 0 0 1 6.5 3.5h11a2 2 0 0 1 1.9 1.3L21 9.5"/>
+          <path d="M3 9.5h18"/><path d="M5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9.5"/>
+          <path d="M9.5 20.5v-5.2h5v5.2"/>
+        </svg>
+      </span>
+      <h1 id="login-store">هايبر ابن الوليد</h1>
+      <p>نظام إدارة المبيعات والمخزون</p>
+    </div>
+    <div class="login-body" id="login-body"></div>
+    <div class="login-foot">نسخة <span id="login-ver">1.0</span> · الدخول بالحساب المخصص لكل موظف</div>
+  </div>
+</div>
+
+<div id="modal-host"></div>
+<div id="toast-host" class="toasts"></div>
+
+<script src="js/sync.js?v=3.4.0"></script>
+<script src="js/core.js?v=3.4.0"></script>
+<script src="js/home.js?v=3.4.0"></script>
+<script src="js/pos.js?v=3.7.2"></script>
+<script src="js/catalog.js?v=3.4.0"></script>
+<script src="js/stock.js?v=3.4.0"></script>
+<script src="js/stocktake.js?v=3.8.0"></script>
+<script src="js/invoices.js?v=3.4.0"></script>
+<script src="js/orders.js?v=3.4.3"></script>
+<script src="js/loyalty.js?v=3.4.0"></script>
+<script src="js/staff.js?v=3.4.0"></script>
+<script src="js/branches.js?v=3.4.0"></script>
+<script src="js/accounting.js?v=3.4.0"></script>
+<script src="js/factory.js?v=3.4.0"></script>
+<script src="js/charts.js?v=3.4.0"></script>
+<script src="js/audit.js?v=3.4.0"></script>
+<script src="js/backup.js?v=3.4.0"></script>
+<script src="js/reports.js?v=3.4.1"></script>
+<script src="js/import.js?v=3.4.2"></script>
+<script src="js/purchases.js?v=3.4.0"></script>
+<script src="js/suppliers.js?v=3.4.0"></script>
+<script src="js/tills.js?v=3.4.0"></script>
+<script src="js/treasury.js?v=3.4.0"></script>
+<script src="js/services.js?v=3.4.0"></script>
+<script src="js/settings.js?v=3.4.1"></script>
+<script src="js/print.js?v=3.7.0"></script>
+<script>App.start();</script>
+</body>
+</html>
